@@ -1,6 +1,6 @@
 # Bonés e Companhia — vitrine conceitual
 
-Protótipo mobile-first para explorar modelos de bonés com busca, filtros por cor e uma seleção compartilhável no WhatsApp. O foco é ajudar quem procura um modelo específico sem precisar percorrer uma sequência de fotos ou páginas de PDF.
+Protótipo mobile-first para explorar modelos de bonés com busca, filtros por cor e uma seleção compartilhável no WhatsApp. O foco é ajudar quem procura um modelo específico sem precisar percorrer uma sequência de fotos ou páginas de PDF. O atendimento aceita varejo e atacado; a loja informou mínimo de 10 peças no atacado, com possibilidade de misturar modelos.
 
 ## Rodar localmente
 
@@ -18,6 +18,7 @@ Abra `index.html` em um navegador ou sirva esta pasta com qualquer servidor est�
 ## Recursos
 
 - Busca por cor ou descrição, filtros, diálogo de produto e seleção de modelos.
+- Alternância entre consulta de varejo e atacado, com quantidades e indicador do mínimo de 10 peças.
 - Mensagem WhatsApp pré-preenchida pedindo confirmação de estoque, valor e condições.
 - Layout responsivo, navegação por teclado, estados de foco e suporte a `prefers-reduced-motion`.
 - Mapa incorporado do Google com link de contingência para abrir a busca.

@@ -9,8 +9,13 @@ const countLabels = [...document.querySelectorAll("[data-selection-count], [data
 const whatsappLink = document.querySelector("[data-whatsapp-link]");
 const dialog = document.querySelector("[data-product-dialog]");
 const toast = document.querySelector("[data-toast]");
+const pieceProgress = document.querySelector("[data-piece-progress]");
+const pieceProgressLabel = document.querySelector("[data-piece-progress-label]");
+const pieceProgressRemaining = document.querySelector("[data-piece-progress-remaining]");
+const progressBar = document.querySelector("[data-progress-bar]");
 const selection = new Map();
 let activeFilter = "all";
+let purchaseMode = "varejo";
 let toastTimer;
 let lastFocused;
 const whatsappNumber = "5585999484768";
@@ -41,18 +46,27 @@ function updateProducts() {
 
 function renderSelection() {
   const items = [...selection.values()];
-  const count = items.length;
-  countLabels[0].textContent = String(count);
-  countLabels[1].textContent = `(${count})`;
-  if (!count) {
+  const modelCount = items.length;
+  const pieceCount = items.reduce((total, item) => total + item.quantity, 0);
+  countLabels[0].textContent = String(modelCount);
+  countLabels[1].textContent = `(${modelCount} ${modelCount === 1 ? "modelo" : "modelos"})`;
+  pieceProgress.hidden = purchaseMode !== "atacado" || modelCount === 0;
+  if (purchaseMode === "atacado" && modelCount) {
+    const remaining = Math.max(0, 10 - pieceCount);
+    pieceProgressLabel.textContent = `${pieceCount} de 10 peças selecionadas`;
+    pieceProgressRemaining.textContent = remaining ? `Faltam ${remaining}` : "Mínimo atingido";
+    progressBar.style.width = `${Math.min(100, (pieceCount / 10) * 100)}%`;
+  }
+  if (!modelCount) {
     selectionItems.innerHTML = '<p class="empty-selection">Sua seleção está vazia.<br /><a href="#catalogo" data-close-selection>Escolha um modelo para começar ↗</a></p>';
     whatsappLink.href = "#";
     whatsappLink.setAttribute("aria-disabled", "true");
     whatsappLink.classList.add("is-disabled");
   } else {
-    selectionItems.innerHTML = items.map(item => `<article class="selected-item"><img src="${item.image}" alt="" /><div><strong>${item.name}</strong><small>R$ ${item.price} · referência atacado</small></div><button class="remove-item" type="button" data-remove="${item.id}" aria-label="Remover ${item.name}">Remover</button></article>`).join("");
-    const names = items.map(item => `• ${item.name} — R$ ${item.price} (ref.)`).join("\n");
-    const message = `Oi! Encontrei estes modelos na vitrine da Bonés e Companhia e queria confirmar disponibilidade, valor atualizado e condições:\n${names}`;
+    selectionItems.innerHTML = items.map(item => `<article class="selected-item"><img src="${item.image}" alt="" /><div class="selected-details"><strong>${item.name}</strong><small>R$ ${item.price} · referência atacado</small><div class="quantity-controls" aria-label="Quantidade de ${item.name}"><button type="button" data-quantity-change="-1" data-quantity-id="${item.id}" aria-label="Diminuir ${item.name}">−</button><output>${item.quantity}</output><button type="button" data-quantity-change="1" data-quantity-id="${item.id}" aria-label="Aumentar ${item.name}">+</button></div></div><button class="remove-item" type="button" data-remove="${item.id}" aria-label="Remover ${item.name}">Remover</button></article>`).join("");
+    const names = items.map(item => `• ${item.name} — ${item.quantity} un. (R$ ${item.price} ref. atacado)`).join("\n");
+    const mode = purchaseMode === "atacado" ? `Atacado (a partir de 10 peças; combinando modelos). Total selecionado: ${pieceCount} peças.` : "Varejo.";
+    const message = `Oi! Encontrei estes modelos na vitrine da Bonés e Companhia e queria confirmar disponibilidade, valores atualizados e condições.\nConsulta: ${mode}\n${names}`;
     whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     whatsappLink.removeAttribute("aria-disabled");
     whatsappLink.classList.remove("is-disabled");
@@ -86,9 +100,10 @@ function closeDrawer() {
 function addProduct(card) {
   const product = productFrom(card);
   if (selection.has(product.id)) {
-    showToast(`${product.name} já está na sua seleção.`);
+    selection.get(product.id).quantity += 1;
+    showToast(`Mais uma unidade de ${product.name} foi adicionada.`);
   } else {
-    selection.set(product.id, product);
+    selection.set(product.id, {...product, quantity: 1});
     showToast(`${product.name} foi adicionado à sua seleção.`);
   }
   renderSelection();
@@ -133,12 +148,23 @@ drawerPanel.addEventListener("keydown", event => {
 });
 selectionItems.addEventListener("click", event => {
   if (event.target.closest(".empty-selection a")) closeDrawer();
+  const quantityButton = event.target.closest("[data-quantity-change]");
+  if (quantityButton) {
+    const item = selection.get(quantityButton.dataset.quantityId);
+    if (item) item.quantity = Math.max(1, item.quantity + Number(quantityButton.dataset.quantityChange));
+    renderSelection();
+    return;
+  }
   const remove = event.target.closest("[data-remove]");
   if (!remove) return;
   selection.delete(remove.dataset.remove);
   renderSelection();
   showToast("Modelo removido da sua seleção.");
 });
+document.querySelectorAll('input[name="purchase-type"]').forEach(input => input.addEventListener("change", () => {
+  purchaseMode = input.value;
+  renderSelection();
+}));
 document.querySelector("[data-close-product]").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 document.addEventListener("keydown", event => {

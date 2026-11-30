@@ -62,7 +62,7 @@
 
       <section class="benefit-band" id="como-funciona" aria-label="Benefício da vitrine digital">
         <div class="benefit-icon" aria-hidden="true">⌕</div>
-        <p><strong>Procurar um modelo específico fica mais simples.</strong> Em vez de abrir várias fotos ou percorrer um PDF, você filtra a vitrine e já chama a loja falando da peça que encontrou.</p>
+        <p><strong>Procurar um modelo específico fica mais simples.</strong> Em vez de abrir várias fotos ou percorrer um PDF, você filtra a vitrine e já chama a loja falando da peça que encontrou. No atacado, a partir de 10 peças, dá para combinar modelos diferentes.</p>
         <a href="#catalogo" aria-label="Ir para o catálogo">Explorar <span aria-hidden="true">↗</span></a>
       </section>
 
@@ -99,7 +99,7 @@
 
       <section class="wholesale-section" id="atacado" aria-labelledby="wholesale-title">
         <div class="wholesale-visual"><span class="roundel">B&C<br />ATACADO</span><div class="stacked-lines"><span></span><span></span><span></span></div><p>Uma seleção visual<br />pra conversar melhor.</p></div>
-        <div class="wholesale-copy"><p class="eyebrow"><span class="eyebrow-line"></span> COMPRA EM ATACADO</p><h2 id="wholesale-title">Primeiro, escolha.<br /><em>Depois, confirme.</em></h2><p>Os valores que aparecem nas referências são de atacado. Chame a loja com os modelos que você selecionou para confirmar lote, disponibilidade e as condições do pedido.</p><a class="button button-light" href="#catalogo">Montar minha seleção <span aria-hidden="true">↗</span></a></div>
+        <div class="wholesale-copy"><p class="eyebrow"><span class="eyebrow-line"></span> COMPRA EM ATACADO</p><h2 id="wholesale-title">Primeiro, escolha.<br /><em>Depois, confirme.</em></h2><p>O atacado começa em 10 peças e pode combinar modelos diferentes. Monte sua lista com calma; a loja confirma disponibilidade, valores e condições atualizadas antes do pedido.</p><a class="button button-light" href="#catalogo">Montar minha seleção <span aria-hidden="true">↗</span></a></div>
       </section>
 
       <section class="store-section" id="loja" aria-labelledby="store-title">
@@ -115,8 +115,10 @@
     <div class="selection-drawer" data-selection-drawer aria-hidden="true">
       <button class="drawer-backdrop" type="button" data-close-selection aria-label="Fechar minha seleção"></button>
       <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
-        <div class="drawer-heading"><div><p class="eyebrow">LEVE SUA ESCOLHA</p><h2 id="drawer-title">Minha seleção <span data-drawer-count>(0)</span></h2></div><button type="button" class="icon-button" data-close-selection aria-label="Fechar">×</button></div>
-        <p class="drawer-intro">Adicione modelos e envie uma única consulta para a loja.</p>
+        <div class="drawer-heading"><div><p class="eyebrow">LEVE SUA ESCOLHA</p><h2 id="drawer-title">Minha seleção <span data-drawer-count>(0 modelos)</span></h2></div><button type="button" class="icon-button" data-close-selection aria-label="Fechar">×</button></div>
+        <p class="drawer-intro">Escolha varejo ou atacado, combine modelos e envie uma única consulta para a loja.</p>
+        <fieldset class="purchase-mode"><legend>Como quer consultar?</legend><label><input type="radio" name="purchase-type" value="varejo" checked /><span>Varejo</span></label><label><input type="radio" name="purchase-type" value="atacado" /><span>Atacado <small>10 peças ou mais</small></span></label></fieldset>
+        <div class="piece-progress" data-piece-progress hidden role="status" aria-live="polite"><div><span data-piece-progress-label>0 de 10 peças</span><strong data-piece-progress-remaining>Faltam 10</strong></div><span class="progress-track"><span data-progress-bar></span></span></div>
         <div class="selection-items" data-selection-items><p class="empty-selection">Sua seleção está vazia.<br /><a href="#catalogo" data-close-selection>Escolha um modelo para começar ↗</a></p></div>
         <a class="button button-dark drawer-whatsapp is-disabled" data-whatsapp-link href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp <span aria-hidden="true">↗</span></a>
         <p class="drawer-note">A disponibilidade e os valores atuais são confirmados pela loja.</p>
